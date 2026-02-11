@@ -4,34 +4,23 @@ import Heading from "../components/Heading";
 
 export default function TrustedBy() {
     const companies = [
-        { name: "Google", color: "text-slate-700", logo: "https://cdn.simpleicons.org/google", logoColor: "text-orange-600" },
-        { name: "Meta", color: "text-slate-700", logo: "https://cdn.simpleicons.org/meta", logoColor: "text-blue-600" },
-        { name: "Amazon", color: "text-slate-700", logo: "GC.", logoColor: "text-purple-600" },
-        { name: "Microsoft", color: "text-slate-700", logo: "IL.", logoColor: "text-green-600" },
-        { name: "Netflix", color: "text-slate-700", logo: "MM.", logoColor: "text-pink-600" },
-        { name: "Slack", color: "text-slate-700", logo: "MM.", logoColor: "text-pink-600" },
-        { name: "Adobe", color: "text-slate-700", logo: "MM.", logoColor: "text-pink-600" },
+        { name: "Aether", color: "from-sky-500 to-cyan-400", logo: "A" },
+        { name: "Nebula", color: "from-fuchsia-500 to-violet-600", logo: "N" },
+        { name: "Vertex", color: "from-amber-500 to-rose-600", logo: "V" },
+        { name: "Echo", color: "from-emerald-400 to-lime-500", logo: "E" },
+        { name: "Orbit", color: "from-indigo-500 to-blue-400", logo: "O" },
+        { name: "Sync", color: "from-pink-500 to-orange-400", logo: "S" },
+        { name: "Flux", color: "from-emerald-400 to-lime-500", logo: "F" },
     ];
 
-
-    //     const companies = [
-    //     { name: "Google", logo: "https://cdn.simpleicons.org/google/4285F4" },
-    //     { name: "Meta", logo: "https://cdn.simpleicons.org/meta/0668E1" },
-    //     { name: "Amazon", logo: "https://cdn.simpleicons.org/amazon/FF9900" },
-    //     { name: "Microsoft", logo: "https://cdn.simpleicons.org/microsoft/5E5E5E" },
-    //     { name: "Netflix", logo: "https://cdn.simpleicons.org/netflix/E50914" },
-    //     { name: "Slack", logo: "https://cdn.simpleicons.org/slack/4A154B" },
-    //     { name: "Adobe", logo: "https://cdn.simpleicons.org/adobe/FF0000" },
-    // ];
-
-    const doubledCompanies = [...companies, ...companies, ...companies];
+    const tripledompanies = [...companies, ...companies, ...companies];
 
     return (
         <Container containerClassNames="bg-white overflow-hidden">
             <Heading headingText="Trusted by marketing teams at" headingClassnames="mb-12" />
-            <div className="relative flex overflow-hidden">
+            <div className="flex overflow-hidden">
                 <motion.div
-                    className="flex whitespace-nowrap gap-16"
+                    className="flex gap-16"
                     animate={{
                         x: ["0%", "-50%"], // Moves halfway because the list is doubled
                     }}
@@ -41,15 +30,13 @@ export default function TrustedBy() {
                         repeat: Infinity,
                     }}
                 >
-                    {doubledCompanies.map((company, index) => (
-                        <div className="flex gap-4 items-center border-2 border-neutral-400 px-4 py-3 rounded-2xl">
+                    {tripledompanies.map((company, index) => (
+                        <div key={index} className="flex gap-4 items-center border-2 border-neutral-400 px-4 py-3 rounded-2xl">
                             <div
-                                key={index}
-                                className={`text-2xl font-semibold ${company.color} shrink-0`}
-                            >   
-                            <div className="w-8 h-8 overflow-hidden">
-                                <img src={company.logo} alt="" />
-                            </div>
+                                className={`text-2xl font-semibold ${company.color} flex items-center gap-2`}
+                            >
+                                <span className={`font-extrabold tracking-wide uppercase bg-linear-to-r ${company.color} bg-clip-text text-transparent`}>{company.logo}</span>
+                                <span>{company.name}</span>
                             </div>
                         </div>
                     ))}
